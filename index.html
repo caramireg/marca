@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandForge STEAM - Naming & Multimedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;800;900&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f7f9;
+            color: #0f172a;
+        }
+
+        /* Smooth Animations */
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pitch Staggered Animations */
+        .pitch-item { opacity: 0; transform: translateY(20px); animation: pitchSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        @keyframes pitchSlideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Interactive Upload Zone */
+        .upload-zone { 
+            border: 2px dashed #cbd5e1; 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            background: #ffffff;
+        }
+        .upload-zone:hover { 
+            border-color: #6366f1; 
+            background-color: #eef2ff; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Glassmorphism for Pitch */
+        .glass-card { 
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.15); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Custom Elegant Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; border: 2px solid #f4f7f9;}
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Focus Outline Polish */
+        .input-premium:focus {
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Header Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-600 p-2.5 rounded-xl shadow-md shadow-indigo-200">
+                    <i class="fas fa-brain text-white text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-black text-2xl tracking-tight leading-none">Brand<span class="text-indigo-600">Forge</span></span>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest mt-1">STEAM Marketing Lab</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-xs font-bold text-slate-500 bg-slate-100/80 px-4 py-2 rounded-full border border-slate-200">
+                <i class="fas fa-clock text-indigo-500"></i> Taller Práctico: 4 Horas
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        
+        <!-- Progress Header -->
+        <div class="mb-10">
+            <div class="flex justify-between items-end mb-3">
+                <div>
+                    <h4 class="flex items-center gap-2 text-indigo-600 font-black uppercase text-xs tracking-[0.2em] mb-1">
+                        <i class="fas fa-map-marker-alt"></i> <span id="step-title-display">Paso 1</span>
+                    </h4>
+                    <p id="step-name-display" class="text-slate-900 font-black text-3xl tracking-tight">Definición de Producto</p>
+                </div>
+                <div class="text-right">
+                    <span id="step-counter" class="text-slate-400 font-bold bg-white px-3 py-1 rounded-lg shadow-sm border border-slate-100">1 / 11</span>
+                </div>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-600 h-full rounded-full transition-all duration-700 ease-out" style="width: 9%"></div>
+            </div>
+        </div>
+
+        <!-- Layout Grid -->
+        <div class="flex flex-col lg:flex-row gap-8 min-h-[600px]">
+            
+            <!-- Left Side: Interactive Area (Student) -->
+            <div class="w-full lg:w-3/5 bg-white rounded-[2rem] shadow-sm shadow-slate-200 border border-slate-200/60 p-8 md:p-10 flex flex-col justify-between relative overflow-hidden" id="workspace">
+                <!-- Content Injected via JS -->
+            </div>
+
+            <!-- Right Side: AI Strategy Assistant -->
+            <div class="w-full lg:w-2/5 flex flex-col">
+                <div class="bg-slate-900 rounded-[2rem] p-8 md:p-10 text-white flex flex-col h-full shadow-2xl shadow-indigo-900/20 relative overflow-hidden group">
+                    <!-- Background Decoration -->
+                    <div class="absolute -top-10 -right-10 w-48 h-48 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                    <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                    
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="flex items-center justify-between mb-6 border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="relative">
+                                    <i class="fas fa-robot text-indigo-400 text-2xl"></i>
+                                    <div class="absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-green-400 rounded-full border-2 border-slate-900 animate-pulse"></div>
+                                </div>
+                                <h3 class="font-bold text-xl">IA Assistant</h3>
+                            </div>
+                        </div>
+
+                        <!-- Smart Context Badge -->
+                        <div id="context-info" class="hidden mb-6 bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-3 text-xs text-indigo-200 flex items-start gap-2">
+                            <i class="fas fa-link mt-0.5 text-indigo-400"></i> 
+                            <div>
+                                <strong class="block text-indigo-300 font-bold uppercase tracking-wider text-[9px] mb-0.5">Contexto Activo:</strong>
+                                <span id="context-text" class="font-medium">Esperando datos...</span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-300 mb-4 font-medium">
+                            Copia este comando y pégalo en tu IA para generar la estrategia:
+                        </p>
+
+                        <!-- Prompt Box -->
+                        <div class="flex-grow relative flex flex-col">
+                            <textarea id="ai-prompt-box" readonly class="w-full h-full min-h-[250px] bg-[#0f172a] border border-white/10 rounded-2xl p-5 text-sm font-mono text-emerald-300 focus:outline-none focus:border-indigo-500/50 resize-none custom-scrollbar shadow-inner"></textarea>
+                            
+                            <button onclick="copyPrompt()" class="absolute bottom-5 right-5 bg-white text-slate-900 hover:bg-indigo-50 hover:text-indigo-600 px-5 py-2.5 rounded-xl text-sm font-black shadow-[0_4px_14px_0_rgba(255,255,255,0.2)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.3)] transition-all flex items-center gap-2 transform hover:-translate-y-0.5">
+                                <i class="fas fa-copy"></i> Copiar Prompt
+                            </button>
+                        </div>
+                        <p id="copy-feedback" class="text-green-400 text-xs font-bold mt-3 opacity-0 text-center transition-opacity">¡Comando copiado al portapapeles!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Navigation -->
+        <div class="flex justify-between items-center mt-8 pb-12">
+            <button id="btn-prev" onclick="prevStep()" class="px-6 py-3.5 bg-white border border-slate-200 text-slate-600 rounded-xl font-bold hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm flex items-center hidden">
+                <i class="fas fa-arrow-left mr-2"></i> Volver
+            </button>
+            <button id="btn-next" onclick="nextStep()" class="px-8 py-3.5 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-200 hover:bg-indigo-700 hover:shadow-xl hover:shadow-indigo-300 transition-all ml-auto flex items-center transform hover:-translate-y-0.5">
+                Siguiente Paso <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- PITCH PRESENTATION OVERLAY (FULLSCREEN) -->
+    <div id="pitch-overlay" class="fixed inset-0 z-50 bg-slate-950 hidden flex flex-col overflow-y-auto">
+        <button onclick="closePitch()" title="Presiona ESC para salir" class="fixed top-8 right-8 text-white/40 hover:text-white bg-white/5 hover:bg-white/10 rounded-full w-12 h-12 flex items-center justify-center transition-all z-[60] backdrop-blur-md border border-white/10">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+
+        <div id="pitch-container" class="min-h-screen w-full p-8 md:p-16 flex flex-col items-center justify-center">
+            <!-- Dynamic Content Injected via JS -->
+        </div>
+    </div>
+
+    <script>
+        // --- DATA STRUCTURE FOR ALL WORKSHOP STEPS ---
+        const steps = [
+            {
+                id: 1,
+                name: "Definición de Producto",
+                desc: "¿Cuál es la idea de negocio? Describe el corazón de lo que vas a ofrecer al mundo de manera clara y directa.",
+                inputs: [
+                    { id: 'prodDesc', type: 'textarea', label: '¿Qué es tu producto y qué necesidad resuelve?', placeholder: 'Ej. Una mochila inteligente fabricada con plástico reciclado que incluye un panel solar...' }
+                ],
+                getPrompt: (data) => `Actúa como un estratega experto en innovación de producto. Tengo una idea de negocio: "${data.prodDesc || '[Describe aquí tu producto]'}".\n\nAyúdame a redactar una definición profesional y comercial de 3 líneas. Además, enumera los 3 beneficios principales (no características, sino beneficios reales) que esto aporta al cliente final.`
+            },
+            {
+                id: 2,
+                name: "Naming (La Marca como Signo)",
+                desc: "Es momento de bautizar tu proyecto. Usa la IA como agencia creativa para obtener opciones, pero tú debes elegir la definitiva.",
+                inputs: [
+                    { id: 'brandName', type: 'text', label: 'Nombre Definitivo de tu Marca', placeholder: 'Escribe aquí el nombre que elegiste de las opciones...' }
+                ],
+                getPrompt: (data) => `Actúa como un Director Creativo experto en Naming. Mi producto se define así: "${data['aiResult_1'] || data.prodDesc}".\n\nBasado en esto, genera 10 propuestas de nombres creativos, cortos, fáciles de pronunciar y memorables. Clasifícalos en 3 categorías: Modernos, Descriptivos y Abstractos. Para cada nombre, incluye 1 línea explicando por qué funcionaría bien psicológicamente en la mente del consumidor.`
+            },
+            {
+                id: 3,
+                name: "Concepto y Propósito",
+                desc: "¿Qué idea o valor profundo representa el nombre que elegiste? Las grandes marcas venden conceptos, no solo productos (Ej. Apple = Innovación).",
+                inputs: [
+                    { id: 'brandConcept', type: 'text', label: 'Concepto Central Abstracto', placeholder: 'Ej. Libertad, Conexión, Empoderamiento, Rapidez...' }
+                ],
+                getPrompt: (data) => `Mi marca oficialmente se llama "${data.brandName || '[Nombre]'}". Basado en que vendemos "${data['aiResult_1'] || 'productos innovadores'}", queremos que nuestro nombre sea símbolo inequívoco de este concepto: "${data.brandConcept || '[Concepto]'}".\n\nSugiere 5 ideas disruptivas de cómo podemos comunicar visualmente o mediante campañas este concepto específico al público, para que asocien nuestra marca con esa palabra.`
+            },
+            {
+                id: 4,
+                name: "Conexión Emocional",
+                desc: "Los humanos compramos por emociones y justificamos con lógica. ¿Qué sentimiento quieres despertar?",
+                inputs: [
+                    { id: 'brandEmotion', type: 'text', label: 'Emoción Dominante', placeholder: 'Ej. Seguridad, Alegría extrema, Nostalgia, Calma...' }
+                ],
+                getPrompt: (data) => `Para la marca "${data.brandName}" que encarna el concepto de "${data.brandConcept}", queremos evocar fuertemente la emoción de: "${data.brandEmotion}".\n\nEscribe un pequeño "Manifiesto de Marca" (máximo 4 líneas poéticas e inspiradoras) que conecte profundamente con esta emoción. Este texto lo usaremos como guía para toda nuestra comunicación publicitaria.`
+            },
+            {
+                id: 5,
+                name: "Valores y Promesa de Valor",
+                desc: "Define el compromiso inquebrantable de tu marca con el cliente.",
+                inputs: [
+                    { id: 'brandValues', type: 'text', label: 'Tus 3 Valores Fundamentales', placeholder: 'Ej. Sostenibilidad, Transparencia, Calidad Superior' },
+                    { id: 'brandPromise', type: 'textarea', label: 'Borrador de Promesa de Valor', placeholder: '¿Qué le garantizas al cliente siempre que te compre?' }
+                ],
+                getPrompt: (data) => `Los valores éticos de "${data.brandName}" son: "${data.brandValues}". Mi borrador inicial de promesa es: "${data.brandPromise}".\n\nActúa como un Copywriter profesional de alto nivel y transforma este borrador en una Promesa de Valor Única (UVP) que sea corta, contundente, memorable y que genere confianza inmediata. Dame 3 opciones distintas.`
+            },
+            {
+                id: 6,
+                name: "Personalidad y Voz",
+                desc: "Si tu marca fuera una persona que entra por la puerta, ¿cómo saludaría? Define su tono para redes sociales.",
+                inputs: [
+                    { id: 'brandTone', type: 'text', label: 'Tono de Voz de la Marca', placeholder: 'Ej. Joven, irreverente, usa emojis / Serio, corporativo y elegante...' }
+                ],
+                getPrompt: (data) => `La marca "${data.brandName}" tiene la siguiente personalidad y tono de voz: "${data.brandTone}".\n\nTeniendo en cuenta que nuestra promesa es "${data['aiResult_5'] || data.brandPromise}", redacta el texto para el primer post de Instagram de la marca anunciando nuestro lanzamiento. Utiliza exactamente este tono de voz para ver cómo suena en la práctica.`
+            },
+            {
+                id: 7,
+                name: "Público Objetivo (User Persona)",
+                desc: "¿A quién le estamos hablando? Sé lo más específico posible sobre su estilo de vida.",
+                inputs: [
+                    { id: 'targetAudience', type: 'textarea', label: 'Descripción de tu Cliente Ideal', placeholder: 'Ej. Universitarios de 18 a 25 años, preocupados por el medio ambiente, activos en TikTok...' }
+                ],
+                getPrompt: (data) => `Basado en todo lo que hemos construido para "${data.brandName}" (Tono: ${data.brandTone}), este es un resumen de mi público: "${data.targetAudience}".\n\nActúa como Investigador de Mercados y créame un perfil detallado de "User Persona". Incluye: 1. Nombre ficticio y edad, 2. Qué le frustra actualmente en la industria, 3. Cuál es su deseo oculto, 4. Cómo nuestra marca encaja perfectamente en su rutina diaria.`
+            },
+            {
+                id: 8,
+                name: "Estética Visual e Identidad Gráfica",
+                desc: "Define los colores que te representan. Configura las instrucciones para crear tu logotipo con IA generativa.",
+                inputs: [
+                    { id: 'brandColorTheme', type: 'select', label: 'Paleta Cromática (Afectará tu Presentación Final)', options: [
+                        { value: 'indigo', label: 'Tecnológico / Futuro (Azules y Violetas)' },
+                        { value: 'emerald', label: 'Ecológico / Salud (Verdes y Tierra)' },
+                        { value: 'rose', label: 'Pasión / Joven (Rojos, Rosas, Magentas)' },
+                        { value: 'amber', label: 'Energía / Creatividad (Naranjas y Amarillos)' },
+                        { value: 'slate', label: 'Premium / Minimalista (Negros y Grises)' }
+                    ]},
+                    { id: 'logoIdea', type: 'text', label: 'Idea para el Símbolo o Isotipo', placeholder: 'Ej. Un rayo integrado en una zapatilla, una hoja geométrica...' }
+                ],
+                getPrompt: (data) => `Actúa como Director de Arte. Para la marca "${data.brandName}" (que transmite ${data.brandEmotion}), necesito generar su logotipo en una IA como Midjourney, DALL-E o Nano Banana.\n\nPaleta principal: ${data.brandColorTheme}.\nElemento clave deseado: "${data.logoIdea}".\n\nRedacta 2 prompts muy detallados en INGLÉS (Prompt Engineering) para generar un diseño de logo profesional, moderno y minimalista, listo para ser copiado y pegado en la herramienta generadora.`
+            },
+            {
+                id: 9,
+                name: "Multimedia: Video y Audio",
+                desc: "Las grandes marcas estimulan los sentidos. Planea tu contenido para video (Veo/Runway) y audio (Suno/Udio).",
+                inputs: [
+                    { id: 'videoIdea', type: 'textarea', label: 'Idea para un clip de video (Máx 5 seg)', placeholder: 'Ej. Cámara lenta mostrando las texturas del producto al sol...' },
+                    { id: 'jingleStyle', type: 'text', label: 'Estilo Musical para tu Jingle', placeholder: 'Ej. Pop electrónico animado, Hip-hop urbano, Música clásica...' }
+                ],
+                getPrompt: (data) => `Necesitamos recursos multimedia para "${data.brandName}".\n\n1. VIDEO: Genera un prompt avanzado en INGLÉS para una IA generadora de video realista. Idea: "${data.videoIdea}". Especifica tipo de lente, iluminación cinematográfica y movimiento de cámara.\n2. AUDIO: Escribe una letra de 4 líneas muy pegajosas para un jingle promocional en estilo "${data.jingleStyle}". Incluye los [Tags de Estilo Musical] en inglés al inicio, listos para usar en la IA Suno.`
+            },
+            {
+                id: 10,
+                name: "Garantías y Brand Book",
+                desc: "Es el momento de revisar toda tu estrategia. Solicita a la IA una validación final de coherencia de marca.",
+                inputs: [],
+                getPrompt: (data) => `Actúa como Consultor Experto en Branding. Revisa la arquitectura de mi marca y evalúa su coherencia:\n\n- Nombre: ${data.brandName}\n- Concepto: ${data.brandConcept}\n- Emoción: ${data.brandEmotion}\n- Promesa: ${data['aiResult_5'] || 'No definida'}\n- Voz: ${data.brandTone}\n- Público: ${data.targetAudience}\n- Visual: ${data.brandColorTheme}\n\nDanos un puntaje de solidez de 1 a 10 y menciona 1 punto fuerte y 1 posible riesgo en nuestra comunicación.`
+            },
+            {
+                id: 11,
+                name: "El Pitch Final (Recursos)",
+                desc: "Sube los recursos generados con IA (imágenes y audios descargados). Luego, ¡activa el Modo Pitch para presentar!",
+                inputs: [
+                    { id: 'fileLogo', type: 'file', label: 'Logotipo Oficial (Imagen png/jpg)', accept: 'image/*' },
+                    { id: 'fileVideo', type: 'file', label: 'Reel Promocional (Video mp4)', accept: 'video/*' },
+                    { id: 'fileAudio', type: 'file', label: 'Identidad Sonora / Jingle (Audio mp3)', accept: 'audio/*' }
+                ],
+                getPrompt: (data) => `Actúa como Coach de TED Talks y Oratoria. Estoy a punto de proyectar en pantalla la presentación final (Pitch) de mi marca recién creada "${data.brandName}" ante mis profesores y compañeros.\n\nDame 3 tips psicológicos extremadamente cortos para captar la atención de todo el mundo en los primeros 10 segundos de mi discurso.`
+            }
+        ];
+
+        // --- GLOBAL STATE ---
+        let currentStep = 0;
+        let userData = {};
+
+        // --- CORE UI RENDER FUNCTION ---
+        function renderStep() {
+            const step = steps[currentStep];
+            const workspace = document.getElementById('workspace');
+            
+            // Progress Update
+            document.getElementById('step-title-display').innerText = `Paso ${step.id}`;
+            document.getElementById('step-name-display').innerText = step.name;
+            document.getElementById('step-counter').innerText = `${step.id} / ${steps.length}`;
+            document.getElementById('progress-bar').style.width = `${(step.id / steps.length) * 100}%`;
+
+            // Context Badge Update
+            const context = document.getElementById('context-info');
+            if (currentStep > 1 && userData.brandName) {
+                context.classList.remove('hidden');
+                document.getElementById('context-text').innerText = userData.brandName;
+            } else {
+                context.classList.add('hidden');
+            }
+
+            // Build Inputs Layout
+            let inputsHtml = `<div class="fade-in flex flex-col h-full"><div class="space-y-6 flex-grow">`;
+            
+            // Step 10: Summary Details
+            if (step.id === 10) {
+                inputsHtml += `
+                    <div class="bg-slate-50 p-6 rounded-[1.5rem] border border-slate-200 shadow-inner space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Nombre</span>
+                            <span class="font-bold text-indigo-700">${userData.brandName || '---'}</span></div>
+                            <div><span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Concepto</span>
+                            <span class="font-bold text-slate-700">${userData.brandConcept || '---'}</span></div>
+                            <div class="col-span-2"><span class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Promesa de Valor (IA)</span>
+                            <span class="font-medium text-slate-600 text-sm italic">"${userData['aiResult_5'] || '---'}"</span></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Generate Input Elements
+            step.inputs.forEach(input => {
+                const val = userData[input.id] || '';
+                
+                if (input.type === 'textarea') {
+                    inputsHtml += `<div>
+                        <label class="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">${input.label}</label>
+                        <textarea oninput="updateData('${input.id}', this.value)" class="input-premium w-full p-4 bg-slate-50/50 border border-slate-200 rounded-2xl transition-all outline-none text-slate-700 font-medium placeholder:text-slate-400 placeholder:font-normal" rows="3" placeholder="${input.placeholder}">${val}</textarea>
+                    </div>`;
+                } 
+                else if (input.type === 'select') {
+                    inputsHtml += `<div>
+                        <label class="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">${input.label}</label>
+                        <select onchange="updateData('${input.id}', this.value)" class="input-premium w-full p-4 bg-slate-50/50 border border-slate-200 rounded-2xl transition-all outline-none text-slate-700 font-medium cursor-pointer appearance-none">
+                            <option value="">Selecciona una opción...</option>
+                            ${input.options.map(o => `<option value="${o.value}" ${val === o.value ? 'selected' : ''}>${o.label}</option>`).join('')}
+                        </select>
+                    </div>`;
+                } 
+                else if (input.type === 'file') {
+                    const hasFile = userData[input.id] !== undefined;
+                    const isLogo = input.id === 'fileLogo';
+                    
+                    let previewContent = `<div id="container-${input.id}">
+                        <i class="fas fa-cloud-upload-alt text-indigo-300 text-3xl mb-3"></i>
+                        <p class="text-sm font-bold text-slate-600">Subir ${input.label.split(' ')[0]}</p>
+                        <p class="text-[10px] text-slate-400 mt-1 uppercase tracking-widest" id="label-${input.id}">${hasFile ? '<span class="text-green-500 font-bold">Archivo Cargado ✓</span>' : 'Click o Arrastrar archivo'}</p>
+                    </div>`;
+
+                    if(hasFile && isLogo) {
+                        previewContent = `<div id="container-${input.id}"><img src="${userData[input.id]}" class="h-20 w-auto mx-auto object-contain rounded drop-shadow-md"><p class="text-[10px] text-green-500 font-bold mt-3 uppercase tracking-widest" id="label-${input.id}">Logo Cargado ✓</p></div>`;
+                    }
+
+                    inputsHtml += `<div>
+                        <label class="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">${input.label}</label>
+                        <div class="upload-zone rounded-2xl p-6 text-center cursor-pointer relative group">
+                            <input type="file" accept="${input.accept}" onchange="handleFile(event, '${input.id}')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                            ${previewContent}
+                        </div>
+                    </div>`;
+                } 
+                else {
+                    inputsHtml += `<div>
+                        <label class="block text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">${input.label}</label>
+                        <input type="text" value="${val}" oninput="updateData('${input.id}', this.value)" class="input-premium w-full p-4 bg-slate-50/50 border border-slate-200 rounded-2xl transition-all outline-none text-slate-700 font-medium placeholder:text-slate-400 placeholder:font-normal" placeholder="${input.placeholder}">
+                    </div>`;
+                }
+            });
+
+            inputsHtml += `</div>`; // Close space-y-6
+
+            // AI Result Saver (Steps 1-10)
+            if (step.id < 11) {
+                inputsHtml += `
+                    <div class="mt-8 pt-6 border-t border-slate-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <label class="block text-[10px] font-black text-indigo-600 uppercase tracking-widest">
+                                <i class="fas fa-save mr-1"></i> Guarda la mejor respuesta de la IA
+                            </label>
+                            <span class="text-[9px] bg-indigo-50 text-indigo-500 px-2 py-0.5 rounded-full font-bold uppercase">Memoria de Marca</span>
+                        </div>
+                        <textarea oninput="updateData('aiResult_${step.id}', this.value)" class="input-premium w-full p-4 bg-indigo-50/30 border border-indigo-100/50 rounded-2xl text-sm italic text-slate-600 placeholder:text-slate-400 transition-all outline-none focus:ring-indigo-500/20" rows="3" placeholder="Pega aquí la respuesta final que te generó la IA para usarla en los próximos pasos...">${userData['aiResult_'+step.id] || ''}</textarea>
+                    </div>
+                `;
+            } else {
+                // Launch Pitch Button (Step 11)
+                inputsHtml += `
+                    <div class="mt-8 pt-6 border-t border-slate-100">
+                        <button onclick="openPitch()" class="w-full py-5 bg-gradient-to-r from-slate-900 to-indigo-900 text-white rounded-2xl font-black shadow-2xl hover:shadow-indigo-900/30 transform hover:-translate-y-1 transition-all flex items-center justify-center gap-3 text-lg group">
+                            <i class="fas fa-desktop text-2xl group-hover:scale-110 transition-transform"></i> INICIAR PRESENTACIÓN FINAL
+                        </button>
+                    </div>
+                `;
+            }
+
+            inputsHtml += `</div>`; // Close fade-in wrapper
+            workspace.innerHTML = inputsHtml;
+
+            // Update Navigation Buttons visibility
+            document.getElementById('btn-prev').classList.toggle('hidden', currentStep === 0);
+            
+            const btnNext = document.getElementById('btn-next');
+            if (currentStep === steps.length - 1) {
+                btnNext.classList.add('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                if (currentStep === steps.length - 2) {
+                    btnNext.innerHTML = 'Ir al Diseño Final <i class="fas fa-magic ml-2"></i>';
+                } else {
+                    btnNext.innerHTML = 'Siguiente Paso <i class="fas fa-arrow-right ml-2"></i>';
+                }
+            }
+            
+            // Refresh the prompt dynamically
+            updatePrompt();
+        }
+
+        // --- DATA BINDING ---
+        function updateData(id, val) {
+            userData[id] = val;
+            updatePrompt();
+        }
+
+        function updatePrompt() {
+            const promptContent = steps[currentStep].getPrompt(userData);
+            document.getElementById('ai-prompt-box').value = promptContent;
+        }
+
+        function nextStep() { 
+            if (currentStep < steps.length - 1) { 
+                currentStep++; 
+                renderStep(); 
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } 
+        }
+        
+        function prevStep() { 
+            if (currentStep > 0) { 
+                currentStep--; 
+                renderStep(); 
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            } 
+        }
+
+        function copyPrompt() {
+            const box = document.getElementById('ai-prompt-box');
+            box.select();
+            document.execCommand('copy');
+            // Remove selection visually
+            window.getSelection().removeAllRanges();
+            
+            const feedback = document.getElementById('copy-feedback');
+            feedback.style.opacity = '1';
+            setTimeout(() => feedback.style.opacity = '0', 2500);
+        }
+
+        // --- LIVE FILE UPLOAD PREVIEW ---
+        function handleFile(e, id) {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                userData[id] = url; // Save URL
+                
+                const container = document.getElementById(`container-${id}`);
+                const label = document.getElementById(`label-${id}`);
+
+                if (id === 'fileLogo') {
+                    // Visual image preview inside the box
+                    container.innerHTML = `
+                        <img src="${url}" class="h-20 w-auto mx-auto object-contain rounded drop-shadow-md fade-in">
+                        <p class="text-[10px] text-green-500 font-bold mt-3 uppercase tracking-widest fade-in" id="label-${id}">Logo Cargado ✓</p>
+                    `;
+                } else {
+                    // Success text for audio/video
+                    if (label) {
+                        label.innerHTML = `<span class="text-green-500 font-bold fade-in">Archivo Cargado ✓</span>`;
+                        const icon = container.querySelector('i');
+                        if(icon) {
+                            icon.classList.remove('text-indigo-300');
+                            icon.classList.add('text-green-400');
+                            if(id === 'fileVideo') icon.className = 'fas fa-file-video text-green-400 text-3xl mb-3 fade-in';
+                            if(id === 'fileAudio') icon.className = 'fas fa-file-audio text-green-400 text-3xl mb-3 fade-in';
+                        }
+                    }
+                }
+            }
+        }
+
+        // --- FULLSCREEN DYNAMIC PITCH OVERLAY ---
+        function openPitch() {
+            const container = document.getElementById('pitch-container');
+            const overlay = document.getElementById('pitch-overlay');
+            const theme = userData.brandColorTheme || 'slate';
+
+            // Advanced Aesthetic Themes (Gradients + Accent Colors)
+            const themes = {
+                indigo: { bg: 'from-[#020617] via-[#1e1b4b] to-[#020617]', accent: 'text-indigo-400' },
+                emerald: { bg: 'from-[#020617] via-[#064e3b] to-[#020617]', accent: 'text-emerald-400' },
+                rose: { bg: 'from-[#020617] via-[#4c0519] to-[#020617]', accent: 'text-rose-400' },
+                amber: { bg: 'from-[#020617] via-[#78350f] to-[#020617]', accent: 'text-amber-400' },
+                slate: { bg: 'from-[#020617] via-[#0f172a] to-[#020617]', accent: 'text-slate-300' }
+            };
+
+            const selectedTheme = themes[theme];
+            overlay.className = `fixed inset-0 z-50 bg-gradient-to-br ${selectedTheme.bg} flex flex-col overflow-y-auto`;
+
+            // Reset animation by rebuilding HTML
+            container.innerHTML = `
+                <div class="max-w-6xl w-full flex flex-col gap-10 lg:gap-14">
+                    
+                    <!-- Pitch Intro -->
+                    <div class="text-center space-y-4 pitch-item">
+                        <h1 class="text-6xl md:text-8xl lg:text-9xl font-black text-white tracking-tighter drop-shadow-2xl">${userData.brandName || 'BrandName'}</h1>
+                        <p class="text-xl md:text-3xl ${selectedTheme.accent} font-light italic max-w-4xl mx-auto leading-relaxed drop-shadow-md">"${userData['aiResult_5'] || userData.brandPromise || 'Definiendo el futuro de nuestra categoría.'}"</p>
+                    </div>
+
+                    <!-- Visual Media Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Logo Presentation -->
+                        <div class="glass-card rounded-[2.5rem] p-12 flex flex-col items-center justify-center min-h-[400px] pitch-item delay-1 relative group">
+                            <span class="absolute top-8 left-8 text-white/30 text-xs font-bold uppercase tracking-[0.2em]"><i class="fas fa-gem mr-2"></i> Símbolo</span>
+                            ${userData.fileLogo 
+                                ? `<img src="${userData.fileLogo}" class="max-h-[250px] md:max-h-[300px] w-auto object-contain drop-shadow-[0_10px_25px_rgba(255,255,255,0.15)] group-hover:scale-105 transition-transform duration-700">` 
+                                : `<div class="text-white/20 text-center"><i class="fas fa-image text-7xl mb-4 opacity-50"></i><p class="font-medium tracking-widest uppercase text-sm">Sin Logotipo</p></div>`}
+                        </div>
+                        
+                        <!-- Video Reel -->
+                        <div class="glass-card rounded-[2.5rem] p-3 overflow-hidden flex items-center justify-center min-h-[400px] bg-black/50 shadow-inner pitch-item delay-2 relative">
+                             ${userData.fileVideo 
+                                ? `<video src="${userData.fileVideo}" autoplay loop muted playsinline class="w-full h-full object-cover rounded-[2rem] shadow-2xl"></video>` 
+                                : `<div class="text-white/20 text-center absolute inset-0 flex flex-col items-center justify-center"><i class="fas fa-video text-7xl mb-4 opacity-50"></i><p class="font-medium tracking-widest uppercase text-sm">Sin Clip de Video</p></div>`}
+                        </div>
+                    </div>
+
+                    <!-- Brand DNA Specs -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass-card rounded-3xl p-8 pitch-item delay-3">
+                            <h4 class="${selectedTheme.accent} font-bold uppercase text-[10px] mb-3 tracking-[0.2em]">Concepto Abstracto</h4>
+                            <p class="text-white text-xl font-semibold leading-snug">${userData['aiResult_3'] || userData.brandConcept || 'Identidad en construcción'}</p>
+                        </div>
+                        <div class="glass-card rounded-3xl p-8 pitch-item delay-3">
+                            <h4 class="${selectedTheme.accent} font-bold uppercase text-[10px] mb-3 tracking-[0.2em]">Emoción Dominante</h4>
+                            <p class="text-white text-xl font-semibold leading-snug">${userData['aiResult_4'] || userData.brandEmotion || 'Conexión humana'}</p>
+                        </div>
+                        <div class="glass-card rounded-3xl p-8 pitch-item delay-3">
+                            <h4 class="${selectedTheme.accent} font-bold uppercase text-[10px] mb-3 tracking-[0.2em]">Público & Tono</h4>
+                            <p class="text-white text-lg font-medium leading-snug italic opacity-90">${userData['aiResult_6'] || userData.brandTone || 'Voz por definir'}</p>
+                        </div>
+                    </div>
+
+                    <!-- Audio Identity -->
+                    <div class="glass-card rounded-[2.5rem] p-8 md:p-10 flex flex-col md:flex-row items-center gap-8 pitch-item delay-4">
+                        <div class="bg-white/5 p-6 rounded-full border border-white/10 shadow-inner">
+                            <i class="fas fa-music ${selectedTheme.accent} text-4xl"></i>
+                        </div>
+                        <div class="flex-grow w-full">
+                             <h4 class="text-white/40 text-[10px] uppercase font-bold mb-4 tracking-[0.2em]">Identidad Sonora Oficial</h4>
+                             ${userData.fileAudio 
+                                ? `<audio src="${userData.fileAudio}" controls class="w-full h-12 rounded-xl outline-none"></audio>` 
+                                : `<p class="text-white/30 italic text-sm font-medium">No se cargó archivo de audio para el jingle.</p>`}
+                        </div>
+                        <div class="md:w-1/3 bg-[#020617]/50 p-6 rounded-2xl border border-white/5 text-white/70 text-sm italic font-medium shadow-inner">
+                            "${userData['aiResult_9'] || 'Aquí se mostrará la letra de tu jingle generado...'}"
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="text-center pt-8 pb-4 text-white/20 text-[9px] font-bold tracking-[0.3em] uppercase pitch-item delay-4">
+                        Desarrollado con Metodología STEAM • Inteligencia Artificial Aplicada
+                    </div>
+                </div>
+            `;
+
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        // Close Pitch gracefully
+        function closePitch() {
+            const overlay = document.getElementById('pitch-overlay');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            
+            // Stop media playback
+            const videos = overlay.querySelectorAll('video');
+            const audios = overlay.querySelectorAll('audio');
+            videos.forEach(v => v.pause());
+            audios.forEach(a => a.pause());
+        }
+
+        // --- KEYBOARD ACCESSIBILITY ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('pitch-overlay');
+                if (!overlay.classList.contains('hidden')) {
+                    closePitch();
+                }
+            }
+        });
+
+        // Initialize First Step
+        window.onload = renderStep;
+    </script>
+</body>
+</html>
